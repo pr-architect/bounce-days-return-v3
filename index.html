@@ -884,17 +884,17 @@ function endSteps(){ // the steps this rider will see; step 4 only for reasons t
 }
 function stepHead(){
   const steps = endSteps(), i = steps.findIndex(x=>x[0]===st.end.step);
-  return `<div class="back"><button data-a="endBack">‹</button><h3>Return request</h3><span class="stepn">Step ${i+1} of ${steps.length}</span></div>
-    <div class="prog">${steps.map((x,j)=>`<div class="${j<i?'done':j===i?'on':''}"><i></i><span>${x[1]}</span></div>`).join('')}</div>`;
+  return `<div class="back"><button data-a="endBack">‹</button><h3>Return EV</h3></div>
+    <div class="prog">${steps.map((x,j)=>`<div class="${j<i?'done':j===i?'on':''}"><i></i></div>`).join('')}</div>`;
 }
 function endScreen(){
   const E = st.end;
   if(E.step==='keep') return stepHead() + `
-    <div class="stephd"><div class="eh">Want to keep riding instead?</div>
-      <div class="es">A return request takes ${endSteps().length} short steps. Before that, these could help.</div></div>
+    <div class="stephd"><div class="eh">You don't have to return to take a break</div>
+      <div class="es">Your ${DAYS} Bounce Days earned you these</div></div>
     <div class="bl">${benRow('hold')}${benRow('bnpl')}${benRow('emi')}${benRow('ext')}</div>`;
   if(E.step==='reason') return stepHead() + `
-    <div class="stephd"><div class="eh">Why are you returning?</div><div class="es">Pick one</div></div>
+    <div class="stephd"><div class="eh">What's making you return?</div><div class="es">Tell us, so we can help</div></div>
     <div class="bl">${REASONS.map(([k,t,sub])=>`<button class="bi pick ${E.reason===k?'on':''}" data-a="endReason" data-v="${k}"><span class="tx"><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span><span class="rad"></span></button>`).join('')}</div>`;
   if(E.step==='prebook') return stepHead() + `
     <div class="pbhero" style="margin-top:22px">
@@ -908,13 +908,13 @@ function endScreen(){
       <div><span>🏅</span><span class="tt">Continue Bounce Days from ${DAYS}<small>All your earned benefits stay when you're back</small></span></div>
     </div>`;
   if(E.step==='more' && E.reason==='town') return stepHead() + `
-    <div class="stephd"><div class="eh">When will you be back?</div><div class="es">Optional</div></div>
+    <div class="stephd"><div class="eh">When will you be back?</div><div class="es">Optional. We'll keep an EV ready for you.</div></div>
     <div class="card">
       <div class="dgrid">${dates().map(d=>`<button class="${E.date===d.k?'on':''}" data-a="endDate" data-v="${d.k}"><b>${d.n}</b>${d.m}</button>`).join('')}</div>
       <button class="notsure ${E.date==='u'?'on':''}" data-a="endDate" data-v="u">Not sure yet</button>
     </div>`;
   if(E.step==='more') return stepHead() + `
-    <div class="stephd"><div class="eh">Can we help fix this?</div>
+    <div class="stephd"><div class="eh">Let us fix it first?</div>
       <div class="es">${E.reason==='ev' ? 'Our team can call you to fix the problem or exchange your EV.' : 'Our team can call you to sort it out.'}</div></div>`;
   // request raised
   const dateTxt = (E.date && E.date!=='u') ? dates().find(d=>d.k===E.date) : null;
@@ -937,10 +937,10 @@ function endScreen(){
 }
 function endBar(){
   const E = st.end, last = endSteps().at(-1)[0] === E.step;
-  if(E.step==='keep') return `<div class="ctabar"><button class="cta" data-a="endGo" data-v="reason">No, continue to return</button></div>`;
-  if(E.step==='prebook') return `<div class="ctabar"><button class="cta" data-a="endPre">Reserve with ₹${PREBOOK}</button><button class="cta grey" data-a="endSkip">${last?'Skip, raise return request':'Skip'}</button></div>`;
-  if(E.step==='more' && E.reason==='town') return `<div class="ctabar"><button class="cta" data-a="endRaise">Raise return request</button></div>`;
-  if(E.step==='more') return `<div class="ctabar"><button class="cta" data-a="endCall">Yes, call me</button><button class="cta grey" data-a="endRaise">No, raise return request</button></div>`;
+  if(E.step==='keep') return `<div class="ctabar"><button class="cta" data-a="endGo" data-v="reason">No thanks, return EV</button></div>`;
+  if(E.step==='prebook') return `<div class="ctabar"><button class="cta" data-a="endPre">Reserve with ₹${PREBOOK}</button><button class="cta grey" data-a="endSkip">${last?'Skip, return EV':'Skip'}</button></div>`;
+  if(E.step==='more' && E.reason==='town') return `<div class="ctabar"><button class="cta" data-a="endRaise">Return EV</button></div>`;
+  if(E.step==='more') return `<div class="ctabar"><button class="cta" data-a="endCall">Yes, call me</button><button class="cta grey" data-a="endRaise">No, return EV</button></div>`;
   return '';
 }
 function endAfterPrebook(){ st.end.hist.push('prebook'); st.end.step = FOLLOW[st.end.reason] ? 'more' : 'summary'; render(); }
