@@ -876,10 +876,16 @@ const REASONS = [
   ['work','Stopping delivery work'],
   ['other','Other reason'],
 ];
-const FOLLOW = {ev:'Get help', service:'Get help'};
+const PREBOOK_FOR = ['town','work','other'];
+const SHEETS = { // actions shown in a bottom sheet when the reason is picked
+  town:   {h:'Going out of town?', p:'You can keep your EV with you', rows:[['ben','hold']]},
+  ev:     {h:'Problem with the EV?', p:'We can fix it or exchange your EV', rows:[['act','📞','Call me to fix it','Our team calls you','call'],['act','🔁','Exchange my EV','At your nearest hub','Opens EV exchange']]},
+  service:{h:'Problem with Bounce service?', p:'Tell us, we\'ll sort it out', rows:[['act','📞','Call me','Our team calls you','call'],['act','💬','Chat with us','Support team on chat','Opens support chat']]},
+  cost:   {h:'Too expensive?', p:'These can make it easier', rows:[['ben','bnpl'],['ben','emi'],['act','🗓️','1-day plans','Pay for one day at a time','Opens 1-day plans']]},
+};
 function endSteps(){ // the steps this rider will see; step 4 only for reasons that need it
-  const r = st.end.reason, s = [['keep','Keep riding'],['reason','Reason'],['prebook','Reserve EV']];
-  if(FOLLOW[r]) s.push(['more', FOLLOW[r]]);
+  const r = st.end.reason, s = [['keep','Keep riding'],['reason','Reason']];
+  if(!r || PREBOOK_FOR.includes(r)) s.push(['prebook','Reserve EV']);
   return s;
 }
 function stepHead(){
@@ -907,18 +913,9 @@ function endScreen(){
       <div><span>🛵</span><span class="tt">EV kept ready<small>Priority pickup when you're back</small></span></div>
       <div><span>🏅</span><span class="tt">Continue Bounce Days from ${DAYS}<small>All your earned benefits stay when you're back</small></span></div>
     </div>`;
-  if(E.step==='more' && E.reason==='town') return stepHead() + `
-    <div class="stephd"><div class="eh">When will you be back?</div><div class="es">Optional. We'll keep an EV ready for you.</div></div>
-    <div class="card">
-      <div class="dgrid">${dates().map(d=>`<button class="${E.date===d.k?'on':''}" data-a="endDate" data-v="${d.k}"><b>${d.n}</b>${d.m}</button>`).join('')}</div>
-      <button class="notsure ${E.date==='u'?'on':''}" data-a="endDate" data-v="u">Not sure yet</button>
-    </div>`;
-  if(E.step==='more') return stepHead() + `
-    <div class="stephd"><div class="eh">Let us fix it first?</div>
-      <div class="es">${E.reason==='ev' ? 'Our team can call you to fix the problem or exchange your EV.' : 'Our team can call you to sort it out.'}</div></div>`;
   // request raised
   const dateTxt = (E.date && E.date!=='u') ? dates().find(d=>d.k===E.date) : null;
-  return `<div class="back"><button data-a="home">‹</button><h3>Return request</h3></div>
+  return `<div class="back"><button data-a="home">‹</button><h3>Return EV</h3></div>
     <div class="raised"><div class="tick">✓</div><div class="eh" style="margin:0">Return request raised</div></div>
     ${E.pre ? `<div class="okband">✅ EV reserved. ₹${PREBOOK+CREDIT} is ready for your next booking.${dateTxt?` Back on ${dateTxt.n} ${dateTxt.m}.`:''}</div>` : ''}
     ${E.call ? `<div class="okband">📞 Our team will call you on your registered number.</div>` : ''}
@@ -939,13 +936,21 @@ function endScreen(){
 function endBar(){
   const E = st.end, last = endSteps().at(-1)[0] === E.step;
   if(E.step==='keep') return `<div class="ctabar"><button class="cta" data-a="endGo" data-v="reason">No thanks, return EV</button></div>`;
-  if(E.step==='reason') return `<div class="ctabar"><button class="cta" data-a="endGo" data-v="prebook" ${E.reason?'':'disabled'}>Continue</button></div>`;
+  if(E.step==='reason') return `<div class="ctabar"><button class="cta" data-a="endReasonGo" ${E.reason?'':'disabled'}>Continue</button></div>` + reasonSheet();
   if(E.step==='prebook') return `<div class="ctabar"><button class="cta" data-a="endPre">Reserve with ₹${PREBOOK}</button><button class="cta grey" data-a="endSkip">${last?'Skip, return EV':'Skip'}</button></div>`;
-  if(E.step==='more' && E.reason==='town') return `<div class="ctabar"><button class="cta" data-a="endRaise">Return EV</button></div>`;
-  if(E.step==='more') return `<div class="ctabar"><button class="cta" data-a="endCall">Yes, call me</button><button class="cta grey" data-a="endRaise">No, return EV</button></div>`;
   return '';
 }
-function endAfterPrebook(){ st.end.hist.push('prebook'); st.end.step = FOLLOW[st.end.reason] ? 'more' : 'summary'; render(); }
+function endAfterPrebook(){ st.end.hist.push('prebook'); st.end.step = 'summary'; render(); }
+function reasonSheet(){
+  const E = st.end, S = E.sheet && SHEETS[E.reason]; if(!S) return '';
+  const row = r => r[0]==='ben' ? benRow(r[1])
+    : `<button class="bi opt" data-a="${r[4]==='call'?'endCall':'toast'}" data-v="${r[4]}"><span class="em c-red">${r[1]}</span><span class="tx"><b>${r[2]}</b><small>${r[3]}</small></span><span class="arr">›</span></button>`;
+  return `<div class="dim" data-a="endSheetX"></div><div class="sheet2 tsheet"><div class="grab"></div><button class="x" data-a="endSheetX">✕</button>
+    <h4>${S.h}</h4><div class="fs" style="padding:0 20px">${S.p}</div>
+    <div class="bl sheetlist" style="margin-top:16px">${S.rows.map(row).join('')}</div>
+    <div style="padding:0 16px"><button class="cta grey" style="margin-top:16px" data-a="endReasonGo">Continue to return</button></div>
+  </div>`;
+}
 
 /* ===== render ===== */
 function render(keepScroll){
@@ -988,10 +993,12 @@ document.getElementById('phone').addEventListener('click', e=>{
     case 'backFromDetail': st.screen = st.from==='home' ? 'home' : st.from==='end' ? 'end' : 'ben'; render(); break;
     case 'startEnd': st = {screen:'end', pop:null, end:{step:'keep', hist:[]}}; render(); break;
     case 'endCancel': st = {screen:'home', pop:null}; render(); toast('Return request cancelled. Keep riding!'); break;
-    case 'endReason': if(st.end.reason!==v){ st.end.date=null; } st.end.reason = v; render(true); break;
+    case 'endReason': if(st.end.reason!==v){ st.end.date=null; } st.end.reason = v; st.end.sheet = !!SHEETS[v]; render(true); break;
+    case 'endSheetX': st.end.sheet = false; render(true); break;
+    case 'endReasonGo': st.end.sheet = false; st.end.hist.push('reason'); st.end.step = PREBOOK_FOR.includes(st.end.reason) ? 'prebook' : 'summary'; st.end.pre = false; render(); break;
     case 'endGo': st.end.hist.push(st.end.step); st.end.step = v; render(); break;
     case 'endRaise': st.end.hist.push(st.end.step); st.end.call = false; st.end.step='summary'; render(); break;
-    case 'endCall': st.end.hist.push(st.end.step); st.end.call = true; st.end.step='summary'; render(); break;
+    case 'endCall': st = {screen:'home', pop:null}; render(); toast('Our team will call you shortly'); break;
     case 'endDate': st.end.date = (v==='u') ? 'u' : +v; render(true); break;
     case 'endPre': st.end.pre = true; endAfterPrebook(); toast('Opens payment for ₹'+PREBOOK); break;
     case 'endSkip': st.end.pre = false; endAfterPrebook(); break;
@@ -1015,7 +1022,7 @@ document.getElementById('resetBtn').onclick = ()=>{ st={screen:'home',pop:null};
   const [s,arg] = location.hash.slice(1).split(':');
   if(s==='ben'){ st.screen='ben'; if(arg!==undefined) st.pop=+arg; }
   if(s==='detail'){ st.screen='detail'; st.ben=arg||'hold'; }
-  if(s==='end'){ const [step,r]=(arg||'keep').split('-'); st.screen='end'; st.end={step, hist:[], reason:r||null, date:null, pre:true, call:r==='ev'}; }
+  if(s==='end'){ const [step,r]=(arg||'keep').split('-'); st.screen='end'; st.end={step, hist:[], reason:r||null, date:null, pre:true, sheet:step==='reason' && !!r}; }
   if(s==='home' && arg) HV=arg;
   if(s==='expired' && arg==='opts') st.sheet='opts';
   if(s==='expired' && arg==='down') setTimeout(()=>{document.getElementById('scr').scrollTop=9999},50);
