@@ -876,11 +876,11 @@ const REASONS = [
   ['work','Stopping delivery work'],
   ['other','Other reason'],
 ];
-const PREBOOK_FOR = ['town','work','other'];
+const PREBOOK_FOR = ['town','other'];
 const SHEETS = { // actions shown in a bottom sheet when the reason is picked
-  town:   {h:'Going out of town?', p:'You can keep your EV with you', rows:[['ben','hold']]},
   ev:     {h:'Problem with the EV?', p:'We can fix it or exchange your EV', rows:[['act','📞','Call me to fix it','Our team calls you','call'],['act','🔁','Exchange my EV','At your nearest hub','Opens EV exchange']]},
   service:{h:'Problem with Bounce service?', p:'Tell us, we\'ll sort it out', rows:[['act','📞','Call me','Our team calls you','call'],['act','💬','Chat with us','Support team on chat','Opens support chat']]},
+  work:   {h:'Stopping delivery work?', p:'You can still earn with your EV', rows:[['act','📦','Bounce Task','Deliver orders near you and earn','Opens Bounce Task']]},
   cost:   {h:'Too expensive?', p:'These can make it easier', rows:[['ben','bnpl'],['ben','emi'],['act','🗓️','1-day plans','Pay for one day at a time','Opens 1-day plans']]},
 };
 function endSteps(){ // the steps this rider will see; step 4 only for reasons that need it
@@ -936,7 +936,7 @@ function endScreen(){
 function endBar(){
   const E = st.end, last = endSteps().at(-1)[0] === E.step;
   if(E.step==='keep') return `<div class="ctabar"><button class="cta" data-a="endGo" data-v="reason">No thanks, return EV</button></div>`;
-  if(E.step==='reason') return `<div class="ctabar"><button class="cta" data-a="endReasonGo" ${E.reason?'':'disabled'}>Continue</button></div>` + reasonSheet();
+  if(E.step==='reason') return `<div class="ctabar"><button class="cta" data-a="endReasonNext" ${E.reason?'':'disabled'}>Continue</button></div>` + reasonSheet();
   if(E.step==='prebook') return `<div class="ctabar"><button class="cta" data-a="endPre">Reserve with ₹${PREBOOK}</button><button class="cta grey" data-a="endSkip">${last?'Skip, return EV':'Skip'}</button></div>`;
   return '';
 }
@@ -993,7 +993,8 @@ document.getElementById('phone').addEventListener('click', e=>{
     case 'backFromDetail': st.screen = st.from==='home' ? 'home' : st.from==='end' ? 'end' : 'ben'; render(); break;
     case 'startEnd': st = {screen:'end', pop:null, end:{step:'keep', hist:[]}}; render(); break;
     case 'endCancel': st = {screen:'home', pop:null}; render(); toast('Return request cancelled. Keep riding!'); break;
-    case 'endReason': if(st.end.reason!==v){ st.end.date=null; } st.end.reason = v; st.end.sheet = !!SHEETS[v]; render(true); break;
+    case 'endReason': if(st.end.reason!==v){ st.end.date=null; } st.end.reason = v; render(true); break;
+    case 'endReasonNext': if(SHEETS[st.end.reason]){ st.end.sheet = true; render(true); } else { st.end.hist.push('reason'); st.end.step='prebook'; render(); } break;
     case 'endSheetX': st.end.sheet = false; render(true); break;
     case 'endReasonGo': st.end.sheet = false; st.end.hist.push('reason'); st.end.step = PREBOOK_FOR.includes(st.end.reason) ? 'prebook' : 'summary'; st.end.pre = false; render(); break;
     case 'endGo': st.end.hist.push(st.end.step); st.end.step = v; render(); break;
