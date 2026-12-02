@@ -876,10 +876,10 @@ const REASONS = [
   ['work','Stopping delivery work'],
   ['other','Other reason'],
 ];
-const FOLLOW = {town:'Return date', ev:'Get help', service:'Get help'};
+const FOLLOW = {ev:'Get help', service:'Get help'};
 function endSteps(){ // the steps this rider will see; step 4 only for reasons that need it
   const r = st.end.reason, s = [['keep','Keep riding'],['reason','Reason'],['prebook','Reserve EV']];
-  if(!r || FOLLOW[r]) s.push(['more', FOLLOW[r] || 'Details']);
+  if(FOLLOW[r]) s.push(['more', FOLLOW[r]]);
   return s;
 }
 function stepHead(){
@@ -890,11 +890,11 @@ function stepHead(){
 function endScreen(){
   const E = st.end;
   if(E.step==='keep') return stepHead() + `
-    <div class="stephd"><div class="eh">You don't have to return to take a break</div>
-      <div class="es">Your ${DAYS} Bounce Days earned you these</div></div>
+    <div class="stephd"><div class="eh">Short on cash? Or a short break?</div>
+      <div class="es">Your ${DAYS} Bounce Days earned these, they can help</div></div>
     <div class="bl">${benRow('hold')}${benRow('bnpl')}${benRow('emi')}${benRow('ext')}</div>`;
   if(E.step==='reason') return stepHead() + `
-    <div class="stephd"><div class="eh">What's making you return?</div><div class="es">Tell us, so we can help</div></div>
+    <div class="stephd"><div class="eh">Reason for return?</div><div class="es">Tell us, so we can improve</div></div>
     <div class="bl">${REASONS.map(([k,t,sub])=>`<button class="bi pick ${E.reason===k?'on':''}" data-a="endReason" data-v="${k}"><span class="tx"><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span><span class="rad"></span></button>`).join('')}</div>`;
   if(E.step==='prebook') return stepHead() + `
     <div class="pbhero" style="margin-top:22px">
@@ -926,7 +926,8 @@ function endScreen(){
     <button class="allhubs" data-a="toast" data-v="Shows all Bounce hubs on a map">You can return at any Bounce hub. <span>See all hubs ›</span></button>
     <div class="infobox">
       <div><span>🔒</span><span>${lockLine()}</span></div>
-      <div><span>⚠️</span><span>If the EV isn't returned at a hub by then, it gets locked. Your Bounce Days benefits can help in that case. If it's still not returned, your ${DAYS} Bounce Days and all your benefits reset to 0.</span></div>
+      <div><span>⚠️</span><span>If the EV isn't returned at a hub by then, it gets locked. Your Bounce Days benefits can help in that case.</span></div>
+      <div><span>❗</span><span>Don't miss returning your EV. If it's not returned, your deposit, ${DAYS} Bounce Days and earned benefits reset to&nbsp;0.</span></div>
     </div>
     <div class="sec">Changed your mind?</div>
     <div class="bl">
@@ -938,6 +939,7 @@ function endScreen(){
 function endBar(){
   const E = st.end, last = endSteps().at(-1)[0] === E.step;
   if(E.step==='keep') return `<div class="ctabar"><button class="cta" data-a="endGo" data-v="reason">No thanks, return EV</button></div>`;
+  if(E.step==='reason') return `<div class="ctabar"><button class="cta" data-a="endGo" data-v="prebook" ${E.reason?'':'disabled'}>Continue</button></div>`;
   if(E.step==='prebook') return `<div class="ctabar"><button class="cta" data-a="endPre">Reserve with ₹${PREBOOK}</button><button class="cta grey" data-a="endSkip">${last?'Skip, return EV':'Skip'}</button></div>`;
   if(E.step==='more' && E.reason==='town') return `<div class="ctabar"><button class="cta" data-a="endRaise">Return EV</button></div>`;
   if(E.step==='more') return `<div class="ctabar"><button class="cta" data-a="endCall">Yes, call me</button><button class="cta grey" data-a="endRaise">No, return EV</button></div>`;
@@ -986,7 +988,7 @@ document.getElementById('phone').addEventListener('click', e=>{
     case 'backFromDetail': st.screen = st.from==='home' ? 'home' : st.from==='end' ? 'end' : 'ben'; render(); break;
     case 'startEnd': st = {screen:'end', pop:null, end:{step:'keep', hist:[]}}; render(); break;
     case 'endCancel': st = {screen:'home', pop:null}; render(); toast('Return request cancelled. Keep riding!'); break;
-    case 'endReason': if(st.end.reason!==v){ st.end.date=null; } st.end.reason = v; render(true); setTimeout(()=>{ if(st.screen==='end' && st.end.step==='reason'){ st.end.hist.push('reason'); st.end.step='prebook'; render(); } }, 250); break;
+    case 'endReason': if(st.end.reason!==v){ st.end.date=null; } st.end.reason = v; render(true); break;
     case 'endGo': st.end.hist.push(st.end.step); st.end.step = v; render(); break;
     case 'endRaise': st.end.hist.push(st.end.step); st.end.call = false; st.end.step='summary'; render(); break;
     case 'endCall': st.end.hist.push(st.end.step); st.end.call = true; st.end.step='summary'; render(); break;
