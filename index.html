@@ -615,6 +615,8 @@
   .rsheet.fit .dpnote{margin-top:20px}
   .rsheet.fit .acts{margin-top:0;padding-top:20px}
   .cancl{display:block;width:100%;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-size:15px;font-weight:500;color:var(--red);text-decoration:underline}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  .rbox .tick svg{width:26px;height:26px}
   .ql.done{background:var(--green-bg);color:#14562f}
   .ql.done i{background:#fff;color:var(--green)}
   .ql{line-height:1.25;text-align:left}
@@ -761,11 +763,12 @@ function homeEntry(){
     </button>`;
 }
 
+const TICK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
 const QL_RET = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>`, QL_HELP = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 13.2v-1.4a7.4 7.4 0 0 1 14.8 0v1.4"/><rect x="3.4" y="12.6" width="3.8" height="5.8" rx="1.6"/><rect x="16.8" y="12.6" width="3.8" height="5.8" rx="1.6"/><path d="M18.7 18.6c0 1.6-1.9 2.6-5.2 2.6"/></svg>`;
 let RAISED = null; // the raised return request, kept so home can show it
 function qlinks(){
   return `<div class="qlinks">
-    ${RAISED ? `<button class="ql done" data-a="openRaised"><i>✓</i>Return request raised</button>`
+    ${RAISED ? `<button class="ql done" data-a="openRaised"><i>${TICK}</i>Return request raised</button>`
              : `<button class="ql" data-a="startEnd"><i>${QL_RET}</i>Return EV</button>`}
     <button class="ql" data-a="toast" data-v="Opens help and support"><i>${QL_HELP}</i>Need help</button>
   </div>`;
@@ -1007,7 +1010,7 @@ function endScreen(){
   const L = lockNow();
   return `<div class="back"><button data-a="home">‹</button><h3>Return EV</h3></div>
     <div class="rbox">
-      <div class="tick">✓</div><div class="eh">Return request raised</div>
+      <div class="tick">${TICK}</div><div class="eh">Return request raised</div>
       <div class="hub"><div class="tx"><small>Nearest hub</small><b>HSR Layout Hub<span>, 2.1 km</span></b></div>
         <button class="dirbtn" data-a="toast" data-v="Opens directions to HSR Layout Hub" aria-label="Directions">${DIR}</button></div>
       <button class="any" data-a="toast" data-v="Shows all Bounce hubs on a map">You can return at any Bounce hub. <span>See all hubs ›</span></button>
