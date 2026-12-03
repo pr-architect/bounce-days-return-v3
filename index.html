@@ -601,6 +601,9 @@
   .dpbox p{font-size:15px;color:#14562f;line-height:1.45;margin-top:10px}
   .dpbox+.liners{margin-top:12px}
   .dpnote{margin:12px 20px 0;font-size:13.5px;color:var(--b);line-height:1.4;text-align:center}
+  .fixtag{margin:12px 16px 0;background:var(--pink-bg);color:#9A2226;border-radius:12px;padding:13px 14px;font-size:15px;font-weight:500;text-align:center}
+  .rsheet.fit{min-height:0}
+  .rsheet.fit .acts{margin-top:0;padding-top:20px}
   .ql.done{background:var(--green-bg);color:#14562f}
   .ql.done i{background:#fff;color:var(--green)}
   .ql{line-height:1.25;text-align:left}
@@ -1028,10 +1031,11 @@ function endBar(){
 function endRaised(){ st.end.step = 'summary'; st.end.sheet = false; RAISED = {...st.end, hist:[]}; render(); }
 function reasonSheet(){
   const E = st.end, S = E.sheet && SHEETS[E.reason]; if(!S) return '';
-  return `<div class="dim" data-a="endSheetX"></div><div class="sheet2 rsheet"><div class="grab"></div><button class="x" data-a="endSheetX">✕</button>
+  return `<div class="dim" data-a="endSheetX"></div><div class="sheet2 rsheet ${E.reason==='ev'?'fit':''}"><div class="grab"></div><button class="x" data-a="endSheetX">✕</button>
     <h4>${S.h}</h4><div class="fs">${S.p}</div>
     ${E.reason==='ev' && DP ? `<div class="dpbox"><span class="dpb">🛡️ Damage Protection: Active</span><p>We will fix the EV, no costs for you. Totally free.</p></div>` : ''}
-    <div class="liners">${S.lines.map(([e,t,sub])=>`<div><span>${e}</span><span>${t}<small>${sub}</small></span></div>`).join('')}</div>
+    ${E.reason==='ev' ? `<div class="fixtag">🔧 We repair in 30 min. Or exchange EV.</div>`
+      : `<div class="liners">${S.lines.map(([e,t,sub])=>`<div><span>${e}</span><span>${t}<small>${sub}</small></span></div>`).join('')}</div>`}
     ${E.reason==='ev' && DP ? `<div class="dpnote">You paid for Damage Protection on this booking. Don't lose it by returning.</div>` : ''}
     <div class="acts">${E.reason==='ev'
       ? `<button class="cta" data-a="toast" data-v="Opens a call to customer support">${DP ? 'Call to get it fixed for free' : 'Call to get it fixed'}</button><button class="cta grey" data-a="endReasonGo">Skip and return</button>`
