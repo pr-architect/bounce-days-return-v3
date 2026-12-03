@@ -551,6 +551,55 @@
   .bi.pick{padding:16px}
   .bi.pick small{font-size:13px;color:var(--b);margin-top:3px}
 
+  /* v3 round 5: half-height sheets with liners, summary box, lock status, raised quick link */
+  .sheet2.rsheet{top:auto !important;min-height:52%;max-height:85%;display:flex;flex-direction:column;padding-bottom:24px}
+  .rsheet h4{padding:6px 56px 0 20px !important;line-height:1.3}
+  .rsheet .fs{padding:0 20px !important;margin-top:8px !important}
+  .liners{margin:18px 16px 0;background:#fff;border-radius:18px;padding:4px 16px}
+  .liners div{display:flex;gap:12px;align-items:flex-start;padding:14px 0;font-size:15px;color:var(--h);line-height:1.45}
+  .liners div+div{border-top:1px solid #EEEAE5}
+  .liners span:first-child{font-size:18px;line-height:1.3;flex:none}
+  .liners small{display:block;font-size:13.5px;color:var(--b);margin-top:3px}
+  .rsheet .acts{margin-top:auto;padding:24px 16px 0}
+  .rsheet .acts .cta{margin-top:0}.rsheet .acts .cta+.cta{margin-top:10px}
+  .fb{margin-top:16px;background:#fff;border-radius:18px;padding:14px 16px}
+  .fb b{display:block;font-size:15px;font-weight:600}
+  .fb textarea{display:block;width:100%;margin-top:10px;min-height:84px;border:1.5px solid #E4E1DD;border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;resize:none;outline:none}
+  .fb textarea:focus{border-color:var(--red)}
+  .fb small{display:block;font-size:13px;color:var(--b);margin-top:8px}
+  .rbox{margin-top:4px;background:#fff;border-radius:22px;padding:20px 16px 16px}
+  .rbox .tick{width:48px;height:48px;border-radius:50%;background:var(--green-bg);color:var(--green);display:grid;place-items:center;font-size:22px;font-weight:700;margin:0 auto 10px}
+  .rbox .eh{text-align:center;margin:0}
+  .rbox .hub{display:flex;align-items:center;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+  .rbox .hub .tx{flex:1}
+  .rbox .hub small{display:block;font-size:13px;color:var(--b)}
+  .rbox .hub b{display:block;font-size:16px;font-weight:600;margin-top:2px}
+  .rbox .hub b span{font-weight:400;color:var(--b);font-size:14px}
+  .dirbtn{width:44px;height:44px;border-radius:50%;background:var(--pink-bg);display:grid;place-items:center;flex:none}
+  .dirbtn svg{width:26px;height:26px}
+  .rbox .any{display:block;width:100%;text-align:left;margin-top:12px;font-size:14px;color:var(--b)}
+  .rbox .any span{color:var(--red);font-weight:500}
+  .lockc{margin-top:14px;border-radius:20px;padding:16px;display:flex;gap:14px;align-items:flex-start;border:1.5px solid}
+  .lockc .li{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex:none;background:#fff}
+  .lockc small{display:block;font-size:13.5px}
+  .lockc b{display:block;font-size:20px;font-weight:700;line-height:1.25;margin-top:2px}
+  .lockc p{font-size:14px;line-height:1.4;margin-top:6px}
+  .lockc.ok{background:#FFF6E0;border-color:#F2DFB0;color:#5A3A00}
+  .lockc.soon{background:#FFE9D6;border-color:#F5B98A;color:#7A3300}
+  .lockc.locked{background:#FDECEC;border-color:#F0A8AA;color:#8E1F23}
+  .loss{background:#fff;border-radius:18px;padding:4px 16px}
+  .loss div{display:flex;align-items:center;gap:12px;padding:13px 0;font-size:15px}
+  .loss div+div{border-top:1px solid var(--line)}
+  .loss div span:first-child{font-size:18px;flex:none}
+  .loss div b{margin-left:auto;font-weight:600;color:var(--red);white-space:nowrap}
+  .unl{margin-top:14px;background:#fff;border-radius:18px;padding:16px}
+  .unl b{display:block;font-size:16px;font-weight:600}
+  .unl p{font-size:14px;color:var(--b);line-height:1.4;margin-top:4px}
+  .unl .cta{margin-top:14px}
+  .ql.done{background:var(--green-bg);color:#14562f}
+  .ql.done i{background:#fff;color:var(--green)}
+  .ql{line-height:1.25;text-align:left}
+
   /* ===== phone test mode ===== */
   html,body{height:100%}
   body{display:block;padding:0;background:#F2F2F2;min-height:100dvh}
@@ -693,6 +742,15 @@ function homeEntry(){
     </button>`;
 }
 
+const QL_RET = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>`, QL_HELP = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 13.2v-1.4a7.4 7.4 0 0 1 14.8 0v1.4"/><rect x="3.4" y="12.6" width="3.8" height="5.8" rx="1.6"/><rect x="16.8" y="12.6" width="3.8" height="5.8" rx="1.6"/><path d="M18.7 18.6c0 1.6-1.9 2.6-5.2 2.6"/></svg>`;
+let RAISED = null; // the raised return request, kept so home can show it
+function qlinks(){
+  return `<div class="qlinks">
+    ${RAISED ? `<button class="ql done" data-a="openRaised"><i>✓</i>Return request raised</button>`
+             : `<button class="ql" data-a="startEnd"><i>${QL_RET}</i>Return EV</button>`}
+    <button class="ql" data-a="toast" data-v="Opens help and support"><i>${QL_HELP}</i>Need help</button>
+  </div>`;
+}
 function homeExpired(){
   return `<div class="hdr"><div class="coin"><img class="ci" src="${IMG.coin}" alt="">Earn coins ›</div><div class="sp"></div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="13.5" rx="2.6"/><path d="M7.2 6.5V4.6M16.8 6.5V4.6"/><path d="M12.9 9.6 10.4 13.4h3.2l-2.5 3.8"/></svg></div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 13.2v-1.4a7.4 7.4 0 0 1 14.8 0v1.4"/><rect x="3.4" y="12.6" width="3.8" height="5.8" rx="1.6"/><rect x="16.8" y="12.6" width="3.8" height="5.8" rx="1.6"/><path d="M18.7 18.6c0 1.6-1.9 2.6-5.2 2.6"/></svg></div></div>
   <div class="banner img"><img src="${IMG.banner}" alt=""></div><div class="dots"><i></i><i class="on"></i></div>
@@ -704,6 +762,7 @@ function homeExpired(){
     <div class="row" style="align-items:flex-start"><div style="flex:1"><div class="ttl" style="font-size:20px">Not recharging?</div><div class="sub">Your ${DAYS} Bounce Days have unlocked a few benefits</div></div><div style="font-size:38px;line-height:1">🎁</div></div>
     <button class="cta ghost" data-a="sheet">Use benefits, save deposit</button>
   </div>
+  ${qlinks()}
   <img class="promo" src="${IMG.promo}" alt="Refer friends and earn Rs. 300">`;
 }
 function optionsSheet(){
@@ -781,10 +840,7 @@ function home(){
     <div class="bar"><i style="width:82%"></i></div>
     ${HV==='A' ? `<button class="eA" data-a="openBen">${bdIcon()}<span style="flex:1"><b>${DAYS} Bounce Days</b><small>Hold, free extension, pay later and more unlocked for you</small></span><span class="stack"><span class="c-red">🔑</span><span class="c-gold">🎉</span><span class="c-green">💳</span></span><span style="color:#c4c4c4;font-weight:700">›</span></button>` : ''}
   </div>
-  <div class="qlinks">
-    <button class="ql" data-a="startEnd"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></i>Return EV</button>
-    <button class="ql" data-a="toast" data-v="Opens help and support"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 13.2v-1.4a7.4 7.4 0 0 1 14.8 0v1.4"/><rect x="3.4" y="12.6" width="3.8" height="5.8" rx="1.6"/><rect x="16.8" y="12.6" width="3.8" height="5.8" rx="1.6"/><path d="M18.7 18.6c0 1.6-1.9 2.6-5.2 2.6"/></svg></i>Need help</button>
-  </div>
+  ${qlinks()}
   ${homeEntry()}
   ${tasksCard()}
   <img class="promo" src="${IMG.promo}" alt="Refer friends and earn Rs. 300">`;
@@ -871,27 +927,39 @@ const actRow = (e,t,sub,msg) => `<button class="bi opt" data-a="toast" data-v="$
 const REASONS = [
   ['town','Going out of town'],
   ['ev','Problem with the EV'],
-  ['service','Problem with Bounce service','Hub, support or payments'],
-  ['cost','Too expensive'],
   ['work','Stopping delivery work'],
   ['other','Other reason'],
 ];
-const PREBOOK_FOR = ['town','other'];
-const SHEETS = { // actions shown in a bottom sheet when the reason is picked
-  ev:     {h:'Problem with the EV?', p:'We can fix it or exchange your EV', rows:[['act','📞','Call me to fix it','Our team calls you','call'],['act','🔁','Exchange my EV','At your nearest hub','Opens EV exchange']]},
-  service:{h:'Problem with Bounce service?', p:'Tell us, we\'ll sort it out', rows:[['act','📞','Call me','Our team calls you','call'],['act','💬','Chat with us','Support team on chat','Opens support chat']]},
-  work:   {h:'Stopping delivery work?', p:'You can still earn with your EV', rows:[['act','📦','Bounce Task','Deliver orders near you and earn','Opens Bounce Task']]},
-  cost:   {h:'Too expensive?', p:'These can make it easier', rows:[['ben','bnpl'],['ben','emi'],['act','🗓️','1-day plans','Pay for one day at a time','Opens 1-day plans']]},
+const PREBOOK_FOR = ['town'];
+const SHEETS = { // shown when the rider taps Continue with this reason
+  ev: {h:'Give us another chance to serve you better', p:'We\'re sorry about the trouble with your EV',
+       lines:[['🔧','We repair your EV in 30 mins','Or exchange it for another EV'],
+              ['🛡️','No damage costs to pay','With Damage Protection, we repair or exchange your EV for free']],
+       go:['Call customer support','Opens a call to customer support']},
+  work:{h:'Stopping delivery work?', p:'You can still earn with your EV',
+       lines:[['📦','Deliver orders near you with Bounce Task','Pick any order, anytime'],
+              ['💰','Earnings on every order','Plus incentives and instant wallet credits']],
+       go:['See orders near you','Opens Bounce Task']},
 };
-function endSteps(){ // the steps this rider will see; step 4 only for reasons that need it
+// EV lock status on the success page: locked (plan ended), soon (locks within 2 hrs), ok
+let LOCK = 'ok';
+const lockNow = () => HS==='expired' ? 'locked' : LOCK;
+function endSteps(){
   const r = st.end.reason, s = [['keep','Keep riding'],['reason','Reason']];
-  if(!r || PREBOOK_FOR.includes(r)) s.push(['prebook','Reserve EV']);
+  if(PREBOOK_FOR.includes(r)) s.push(['prebook','Reserve EV']);
   return s;
 }
 function stepHead(){
   const steps = endSteps(), i = steps.findIndex(x=>x[0]===st.end.step);
   return `<div class="back"><button data-a="endBack">‹</button><h3>Return EV</h3></div>
     <div class="prog">${steps.map((x,j)=>`<div class="${j<i?'done':j===i?'on':''}"><i></i></div>`).join('')}</div>`;
+}
+const DIR = `<svg viewBox="0 0 24 24"><path d="M12 1.8 22.2 12 12 22.2 1.8 12z" fill="#D42B30"/><path d="M9 15.5v-3a1.6 1.6 0 0 1 1.6-1.6h5m-2.2-2.3 2.3 2.3-2.3 2.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function lockCard(){
+  const L = lockNow();
+  if(L==='locked') return `<div class="lockc locked"><span class="li">🔒</span><div><small>Your EV is</small><b>Locked now</b><p>Your plan has ended. Unlock it for 2 hrs below to ride to a hub.</p></div></div>`;
+  if(L==='soon') return `<div class="lockc soon"><span class="li">⏰</span><div><small>Your EV locks today at</small><b>6:40 PM, in 1 hr 40 min</b><p>Return it at a hub before this.</p></div></div>`;
+  return `<div class="lockc ok"><span class="li">🔓</span><div><small>Your EV works till</small><b>20 Oct, 10:30 PM</b><p>Return it at a hub before this. It locks after this time.</p></div></div>`;
 }
 function endScreen(){
   const E = st.end;
@@ -901,7 +969,10 @@ function endScreen(){
     <div class="bl">${benRow('hold')}${benRow('bnpl')}${benRow('emi')}${benRow('ext')}</div>`;
   if(E.step==='reason') return stepHead() + `
     <div class="stephd"><div class="eh">Reason for return?</div><div class="es">Tell us, so we can improve</div></div>
-    <div class="bl">${REASONS.map(([k,t,sub])=>`<button class="bi pick ${E.reason===k?'on':''}" data-a="endReason" data-v="${k}"><span class="tx"><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span><span class="rad"></span></button>`).join('')}</div>`;
+    <div class="bl">${REASONS.map(([k,t])=>`<button class="bi pick ${E.reason===k?'on':''}" data-a="endReason" data-v="${k}"><span class="tx"><b>${t}</b></span><span class="rad"></span></button>`).join('')}</div>
+    ${E.reason==='other' ? `<div class="fb"><b>Tell us more (optional)</b>
+      <textarea id="fbText" placeholder="Type here" oninput="st.end.note=this.value">${E.note||''}</textarea>
+      <small>This feedback helps us serve you better</small></div>` : ''}`;
   if(E.step==='prebook') return stepHead() + `
     <div class="pbhero" style="margin-top:22px">
       <div class="pbbig">Reserve your EV with ₹${PREBOOK}<br><span>Bounce adds ₹${CREDIT}</span></div>
@@ -914,17 +985,27 @@ function endScreen(){
       <div><span>🏅</span><span class="tt">Continue Bounce Days from ${DAYS}<small>All your earned benefits stay when you're back</small></span></div>
     </div>`;
   // request raised
-  const dateTxt = (E.date && E.date!=='u') ? dates().find(d=>d.k===E.date) : null;
+  const L = lockNow();
   return `<div class="back"><button data-a="home">‹</button><h3>Return EV</h3></div>
-    <div class="raised"><div class="tick">✓</div><div class="eh" style="margin:0">Return request raised</div></div>
-    ${E.pre ? `<div class="okband">✅ EV reserved. ₹${PREBOOK+CREDIT} is ready for your next booking.${dateTxt?` Back on ${dateTxt.n} ${dateTxt.m}.`:''}</div>` : ''}
-    ${E.call ? `<div class="okband">📞 Our team will call you on your registered number.</div>` : ''}
-    <button class="hubline" data-a="toast" data-v="Opens navigation to HSR Layout Hub"><span>📍</span><span class="tx">Nearest hub: <b>HSR Layout Hub</b>, 2.1 km</span><span class="lnk">Navigate ›</span></button>
-    <button class="allhubs" data-a="toast" data-v="Shows all Bounce hubs on a map">You can return at any Bounce hub. <span>See all hubs ›</span></button>
-    <div class="infobox">
-      <div><span>🔒</span><span>${lockLine()}</span></div>
-      <div><span>⚠️</span><span>If the EV isn't returned at a hub by then, it gets locked. Your Bounce Days benefits can help in that case.</span></div>
-      <div><span>❗</span><span>Don't miss returning your EV. If it's not returned, your deposit, ${DAYS} Bounce Days and earned benefits reset to&nbsp;0.</span></div>
+    <div class="rbox">
+      <div class="tick">✓</div><div class="eh">Return request raised</div>
+      <div class="hub"><div class="tx"><small>Nearest hub</small><b>HSR Layout Hub<span>, 2.1 km</span></b></div>
+        <button class="dirbtn" data-a="toast" data-v="Opens directions to HSR Layout Hub" aria-label="Directions">${DIR}</button></div>
+      <button class="any" data-a="toast" data-v="Shows all Bounce hubs on a map">You can return at any Bounce hub. <span>See all hubs ›</span></button>
+    </div>
+    ${E.pre ? `<div class="okband">✅ EV reserved. ₹${PREBOOK+CREDIT} is ready for your next booking.</div>` : ''}
+    ${lockCard()}
+    <div class="sec">Please return your EV</div>
+    <div class="es" style="margin:-4px 2px 12px">If it isn't returned, our team collects it and you lose</div>
+    <div class="loss">
+      <div><span>💰</span>Your deposit<b>Reset to ₹0</b></div>
+      <div><span>🏅</span>Your ${DAYS} Bounce Days<b>Reset to 0</b></div>
+      <div><span>🎁</span>Your earned benefits<b>Removed</b></div>
+    </div>
+    <div class="unl">
+      <b>${L==='locked' ? 'Unlock to return your EV' : 'EV locked before you reach a hub?'}</b>
+      <p>Unlock it for 2 hrs, free, and return it at any Bounce hub.</p>
+      <button class="cta ${L==='ok'?'ghost':''}" data-a="${L==='ok'?'toast':'endUnlock'}" data-v="Available once your EV is locked">Unlock for 2 hrs</button>
     </div>
     <div class="sec">Changed your mind?</div>
     <div class="bl">
@@ -934,21 +1015,19 @@ function endScreen(){
     <button class="homelink" data-a="home">Go to home</button>`;
 }
 function endBar(){
-  const E = st.end, last = endSteps().at(-1)[0] === E.step;
+  const E = st.end;
   if(E.step==='keep') return `<div class="ctabar"><button class="cta" data-a="endGo" data-v="reason">No thanks, return EV</button></div>`;
   if(E.step==='reason') return `<div class="ctabar"><button class="cta" data-a="endReasonNext" ${E.reason?'':'disabled'}>Continue</button></div>` + reasonSheet();
-  if(E.step==='prebook') return `<div class="ctabar"><button class="cta" data-a="endPre">Reserve with ₹${PREBOOK}</button><button class="cta grey" data-a="endSkip">${last?'Skip, return EV':'Skip'}</button></div>`;
+  if(E.step==='prebook') return `<div class="ctabar"><button class="cta" data-a="endPre">Reserve with ₹${PREBOOK}</button><button class="cta grey" data-a="endSkip">Skip, return EV</button></div>`;
   return '';
 }
-function endAfterPrebook(){ st.end.hist.push('prebook'); st.end.step = 'summary'; render(); }
+function endRaised(){ st.end.step = 'summary'; st.end.sheet = false; RAISED = {...st.end, hist:[]}; render(); }
 function reasonSheet(){
   const E = st.end, S = E.sheet && SHEETS[E.reason]; if(!S) return '';
-  const row = r => r[0]==='ben' ? benRow(r[1])
-    : `<button class="bi opt" data-a="${r[4]==='call'?'endCall':'toast'}" data-v="${r[4]}"><span class="em c-red">${r[1]}</span><span class="tx"><b>${r[2]}</b><small>${r[3]}</small></span><span class="arr">›</span></button>`;
-  return `<div class="dim" data-a="endSheetX"></div><div class="sheet2 tsheet"><div class="grab"></div><button class="x" data-a="endSheetX">✕</button>
-    <h4>${S.h}</h4><div class="fs" style="padding:0 20px">${S.p}</div>
-    <div class="bl sheetlist" style="margin-top:16px">${S.rows.map(row).join('')}</div>
-    <div style="padding:0 16px"><button class="cta grey" style="margin-top:16px" data-a="endReasonGo">Continue to return</button></div>
+  return `<div class="dim" data-a="endSheetX"></div><div class="sheet2 rsheet"><div class="grab"></div><button class="x" data-a="endSheetX">✕</button>
+    <h4>${S.h}</h4><div class="fs">${S.p}</div>
+    <div class="liners">${S.lines.map(([e,t,sub])=>`<div><span>${e}</span><span>${t}<small>${sub}</small></span></div>`).join('')}</div>
+    <div class="acts"><button class="cta" data-a="toast" data-v="${S.go[1]}">${S.go[0]}</button><button class="cta grey" data-a="endReasonGo">Continue to return</button></div>
   </div>`;
 }
 
@@ -992,17 +1071,16 @@ document.getElementById('phone').addEventListener('click', e=>{
     case 'openDetail': st.sheet = null; st.from = st.screen; st.ben = v; st.pop = null; st.screen = 'detail'; st.benY = document.getElementById('scr').scrollTop; render(); break;
     case 'backFromDetail': st.screen = st.from==='home' ? 'home' : st.from==='end' ? 'end' : 'ben'; render(); break;
     case 'startEnd': st = {screen:'end', pop:null, end:{step:'keep', hist:[]}}; render(); break;
-    case 'endCancel': st = {screen:'home', pop:null}; render(); toast('Return request cancelled. Keep riding!'); break;
+    case 'endCancel': RAISED = null; st = {screen:'home', pop:null}; render(); toast('Return request cancelled. Keep riding!'); break;
     case 'endReason': if(st.end.reason!==v){ st.end.date=null; } st.end.reason = v; render(true); break;
-    case 'endReasonNext': if(SHEETS[st.end.reason]){ st.end.sheet = true; render(true); } else { st.end.hist.push('reason'); st.end.step='prebook'; render(); } break;
+    case 'endReasonNext': if(SHEETS[st.end.reason]){ st.end.sheet = true; render(true); } else if(PREBOOK_FOR.includes(st.end.reason)){ st.end.hist.push('reason'); st.end.step='prebook'; render(); } else { endRaised(); } break;
+    case 'openRaised': st = {screen:'end', pop:null, end:{...RAISED, hist:[]}}; render(); break;
+    case 'endUnlock': toast('EV unlocked for 2 hrs. Ride to a hub.'); break;
     case 'endSheetX': st.end.sheet = false; render(true); break;
-    case 'endReasonGo': st.end.sheet = false; st.end.hist.push('reason'); st.end.step = PREBOOK_FOR.includes(st.end.reason) ? 'prebook' : 'summary'; st.end.pre = false; render(); break;
+    case 'endReasonGo': st.end.pre = false; endRaised(); break;
     case 'endGo': st.end.hist.push(st.end.step); st.end.step = v; render(); break;
-    case 'endRaise': st.end.hist.push(st.end.step); st.end.call = false; st.end.step='summary'; render(); break;
-    case 'endCall': st = {screen:'home', pop:null}; render(); toast('Our team will call you shortly'); break;
-    case 'endDate': st.end.date = (v==='u') ? 'u' : +v; render(true); break;
-    case 'endPre': st.end.pre = true; endAfterPrebook(); toast('Opens payment for ₹'+PREBOOK); break;
-    case 'endSkip': st.end.pre = false; endAfterPrebook(); break;
+    case 'endPre': st.end.pre = true; endRaised(); toast('Opens payment for ₹'+PREBOOK); break;
+    case 'endSkip': st.end.pre = false; endRaised(); break;
     case 'endBack': if(st.end.hist && st.end.hist.length){ st.end.step = st.end.hist.pop(); render(); } else { st = {screen:'home', pop:null}; render(); } break;
     case 'toast': toast(v); break;
     case 'sheet': st.sheet='opts'; render(true); break;
@@ -1029,6 +1107,8 @@ document.getElementById('resetBtn').onclick = ()=>{ st={screen:'home',pop:null};
   if(s==='expired' && arg==='down') setTimeout(()=>{document.getElementById('scr').scrollTop=9999},50);
   if(s==='expired'){ HS='expired'; setTimeout(()=>document.querySelectorAll('#hs button').forEach(x=>x.classList.toggle('on',x.dataset.hs==='expired'))); }
 })();
+if(new URLSearchParams(location.search).get('lock')==='soon') LOCK='soon';
+if(location.hash==='#raised'){ RAISED={step:'summary',hist:[],reason:'work'}; }
 if(new URLSearchParams(location.search).get('state')==='expired') HS='expired';
 render();
 </script>
