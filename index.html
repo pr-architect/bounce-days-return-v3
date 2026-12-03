@@ -596,6 +596,11 @@
   .unl b{display:block;font-size:16px;font-weight:600}
   .unl p{font-size:14px;color:var(--b);line-height:1.4;margin-top:4px}
   .unl .cta{margin-top:14px}
+  .dpbox{margin:18px 16px 0;background:var(--green-bg);border:1.5px solid #9FD3B0;border-radius:18px;padding:18px 16px;text-align:center}
+  .dpb{display:inline-block;background:#fff;color:var(--green);font-size:16px;font-weight:700;padding:8px 14px;border-radius:12px}
+  .dpbox p{font-size:15px;color:#14562f;line-height:1.45;margin-top:10px}
+  .dpbox+.liners{margin-top:12px}
+  .dpnote{margin:12px 20px 0;font-size:13.5px;color:var(--b);line-height:1.4;text-align:center}
   .ql.done{background:var(--green-bg);color:#14562f}
   .ql.done i{background:#fff;color:var(--green)}
   .ql{line-height:1.25;text-align:left}
@@ -932,10 +937,8 @@ const REASONS = [
 ];
 const PREBOOK_FOR = ['town'];
 const SHEETS = { // shown when the rider taps Continue with this reason
-  ev: {h:'Give us another chance to serve you better', p:'We\'re sorry about the trouble with your EV',
-       lines:[['🔧','We repair your EV in 30 mins','Or exchange it for another EV'],
-              ['🛡️','No damage costs to pay','With Damage Protection, we repair or exchange your EV for free']],
-       go:['Call customer support','Opens a call to customer support']},
+  ev: {h:'Give us a chance to fix your EV', p:'We\'re sorry about the trouble',
+       lines:[['🔧','We repair your EV in 30 min','Or exchange it for another EV']]},
   work:{h:'Stopping delivery work?', p:'You can still earn with your EV',
        lines:[['📦','Deliver orders near you with Bounce Task','Pick any order, anytime'],
               ['💰','Earnings on every order','Plus incentives and instant wallet credits']],
@@ -943,6 +946,7 @@ const SHEETS = { // shown when the rider taps Continue with this reason
 };
 // EV lock status on the success page: locked (plan ended), soon (locks within 2 hrs), ok
 let LOCK = 'ok';
+let DP = true; // rider has Damage Protection on this booking (?dp=off for the version without it)
 const lockNow = () => HS==='expired' ? 'locked' : LOCK;
 function endSteps(){
   const r = st.end.reason, s = [['keep','Keep riding'],['reason','Reason']];
@@ -1026,8 +1030,12 @@ function reasonSheet(){
   const E = st.end, S = E.sheet && SHEETS[E.reason]; if(!S) return '';
   return `<div class="dim" data-a="endSheetX"></div><div class="sheet2 rsheet"><div class="grab"></div><button class="x" data-a="endSheetX">✕</button>
     <h4>${S.h}</h4><div class="fs">${S.p}</div>
+    ${E.reason==='ev' && DP ? `<div class="dpbox"><span class="dpb">🛡️ Damage Protection: Active</span><p>We will fix the EV, no costs for you. Totally free.</p></div>` : ''}
     <div class="liners">${S.lines.map(([e,t,sub])=>`<div><span>${e}</span><span>${t}<small>${sub}</small></span></div>`).join('')}</div>
-    <div class="acts"><button class="cta" data-a="toast" data-v="${S.go[1]}">${S.go[0]}</button><button class="cta grey" data-a="endReasonGo">Continue to return</button></div>
+    ${E.reason==='ev' && DP ? `<div class="dpnote">You paid for Damage Protection on this booking. Don't lose it by returning.</div>` : ''}
+    <div class="acts">${E.reason==='ev'
+      ? `<button class="cta" data-a="toast" data-v="Opens a call to customer support">${DP ? 'Call to get it fixed for free' : 'Call to get it fixed'}</button><button class="cta grey" data-a="endReasonGo">Skip and return</button>`
+      : `<button class="cta" data-a="toast" data-v="${S.go[1]}">${S.go[0]}</button><button class="cta grey" data-a="endReasonGo">Continue to return</button>`}</div>
   </div>`;
 }
 
@@ -1108,6 +1116,7 @@ document.getElementById('resetBtn').onclick = ()=>{ st={screen:'home',pop:null};
   if(s==='expired'){ HS='expired'; setTimeout(()=>document.querySelectorAll('#hs button').forEach(x=>x.classList.toggle('on',x.dataset.hs==='expired'))); }
 })();
 if(new URLSearchParams(location.search).get('lock')==='soon') LOCK='soon';
+if(new URLSearchParams(location.search).get('dp')==='off') DP=false;
 if(location.hash==='#raised'){ RAISED={step:'summary',hist:[],reason:'work'}; }
 if(new URLSearchParams(location.search).get('state')==='expired') HS='expired';
 render();
