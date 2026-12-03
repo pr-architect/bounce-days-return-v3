@@ -610,6 +610,9 @@
   .dpnote{margin:12px 20px 0;font-size:13.5px;color:var(--b);line-height:1.4;text-align:center}
   .fixtag{margin:12px 16px 0;background:var(--pink-bg);color:#9A2226;border-radius:12px;padding:13px 14px;font-size:15px;font-weight:500;text-align:center}
   .rsheet.fit{min-height:0}
+  .rsheet.fit .fs{margin-top:3px !important}
+  .rsheet.fit .fixtag{background:#FADCDD}
+  .rsheet.fit .dpnote{margin-top:20px}
   .rsheet.fit .acts{margin-top:0;padding-top:20px}
   .cancl{display:block;width:100%;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-size:15px;font-weight:500;color:var(--red);text-decoration:underline}
   .ql.done{background:var(--green-bg);color:#14562f}
@@ -1042,9 +1045,9 @@ function reasonSheet(){
     ${E.reason==='ev' && DP ? `<div class="dpbox"><span class="dpb">🛡️ Damage Protection: Active</span><p>We will fix the EV, no costs for you. Totally free.</p></div>` : ''}
     ${E.reason==='ev' ? `<div class="fixtag">🔧 We repair in 30 min. Or exchange EV.</div>`
       : `<div class="liners">${S.lines.map(([e,t,sub])=>`<div><span>${e}</span><span>${t}<small>${sub}</small></span></div>`).join('')}</div>`}
-    ${E.reason==='ev' && DP ? `<div class="dpnote">You paid for Damage Protection on this booking. Don't lose it by returning.</div>` : ''}
+    ${E.reason==='ev' && DP ? `<div class="dpnote">You paid for Damage Protection for this booking. Don't lose it by returning.</div>` : ''}
     <div class="acts">${E.reason==='ev'
-      ? `<button class="cta" data-a="toast" data-v="Opens a call to customer support">${DP ? 'Call to get it fixed for free' : 'Call to get it fixed'}</button><button class="cta grey" data-a="endReasonGo">Skip and return</button>`
+      ? `<button class="cta" data-a="toast" data-v="Opens a call to customer support">${DP ? 'Call &amp; get it fixed for free' : 'Call &amp; get it fixed'}</button><button class="cta grey" data-a="endReasonGo">Skip and return</button>`
       : `<button class="cta" data-a="toast" data-v="${S.go[1]}">${S.go[0]}</button><button class="cta grey" data-a="endReasonGo">Continue to return</button>`}</div>
   </div>`;
 }
