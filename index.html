@@ -580,6 +580,9 @@
   .rbox .any{display:block;width:100%;text-align:left;margin-top:12px;font-size:14px;color:var(--b)}
   .rbox .any span{color:var(--red);font-weight:500}
   .lockc{margin-top:14px;border-radius:20px;padding:16px;border:1.5px solid}
+  .lockc.locked .lt{align-items:center}
+  .lockc.locked b{font-size:22px}
+  .cta.unlk{margin-top:14px;height:52px;font-size:17px;font-weight:600;box-shadow:0 6px 16px rgba(212,43,48,.3)}
   .lockc .lt{display:flex;gap:14px;align-items:flex-start}
   .pen{margin-top:14px;background:#fff;border-left:4px solid var(--red);border-radius:12px;padding:12px 14px}
   .pen strong{display:block;font-size:16px;font-weight:700;color:var(--red)}
@@ -969,11 +972,12 @@ function stepHead(){
 const DIR = `<svg viewBox="0 0 24 24"><path d="M12 1.8 22.2 12 12 22.2 1.8 12z" fill="#D42B30"/><path d="M9 15.5v-3a1.6 1.6 0 0 1 1.6-1.6h5m-2.2-2.3 2.3 2.3-2.3 2.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 function lockCard(){
   const L = lockNow();
-  const top = L==='locked' ? ['🔒','Your EV is','Locked now','Unlock it for 2 hrs below and return it to a hub.']
-            : L==='soon'   ? ['⏰','EV locks after','Today, 6:40 PM','That\'s in 1 hr 40 min. Return it to a hub before this.']
-            :                ['🔓','EV locks after','20 Oct, 10:30 PM','Return it to a hub before this.'];
+  const top = L==='locked' ? ['🔒','','EV locked','Unlock it for 2 hrs and return it to a hub.']
+            : L==='soon'   ? ['⏰','EV locks after','Today, 6:40 PM','In 1 hr 40 min']
+            :                ['🔓','EV locks after','20 Oct, 10:30 PM',''];
   return `<div class="lockc ${L}">
-    <div class="lt"><span class="li">${top[0]}</span><div><small>${top[1]}</small><b>${top[2]}</b><p>${top[3]}</p></div></div>
+    <div class="lt"><span class="li">${top[0]}</span><div>${top[1]?`<small>${top[1]}</small>`:''}<b>${top[2]}</b>${top[3]?`<p>${top[3]}</p>`:''}</div></div>
+    ${L==='locked' ? `<button class="cta unlk" data-a="endUnlock">🔓 Unlock for 2 hrs</button>` : ''}
     <div class="pen"><strong>⚠️ Avoid penalty</strong><span>If not returned to a hub, your deposit, ${DAYS} Bounce Days and earned benefits all reset to&nbsp;0.</span></div>
   </div>`;
 }
@@ -1012,11 +1016,11 @@ function endScreen(){
     </div>
     ${E.pre ? `<div class="okband">✅ EV reserved. ₹${PREBOOK+CREDIT} is ready for your next booking.</div>` : ''}
     ${lockCard()}
-    <div class="unl">
+    ${L==='locked' ? '' : `<div class="unl">
       <b>${L==='locked' ? 'Unlock to return your EV' : 'EV locked before you reach a hub?'}</b>
       <p>${L==='locked' ? 'Unlock it for 2 hrs, and return EV.' : 'Unlock again for 2 hrs, and return EV.'}</p>
       <button class="cta ${L==='ok'?'ghost':''}" data-a="${L==='ok'?'toast':'endUnlock'}" data-v="Available once your EV is locked">Unlock for 2 hrs</button>
-    </div>
+    </div>`}
     <div class="sec">Changed your mind?</div>
     <div class="bl">
       <button class="bi opt" data-a="toast" data-v="Opens recharge"><span class="em c-red">⚡</span><span class="tx"><b>Recharge</b><small>Pick a plan and keep riding</small></span><span class="arr">›</span></button>
@@ -1121,7 +1125,7 @@ document.getElementById('resetBtn').onclick = ()=>{ st={screen:'home',pop:null};
   if(s==='expired' && arg==='down') setTimeout(()=>{document.getElementById('scr').scrollTop=9999},50);
   if(s==='expired'){ HS='expired'; setTimeout(()=>document.querySelectorAll('#hs button').forEach(x=>x.classList.toggle('on',x.dataset.hs==='expired'))); }
 })();
-if(new URLSearchParams(location.search).get('lock')==='soon') LOCK='soon';
+{ const l = new URLSearchParams(location.search).get('lock'); if(l==='soon'||l==='locked') LOCK=l; }
 if(new URLSearchParams(location.search).get('dp')==='off') DP=false;
 if(location.hash==='#raised'){ RAISED={step:'summary',hist:[],reason:'work'}; }
 if(new URLSearchParams(location.search).get('state')==='expired') HS='expired';
